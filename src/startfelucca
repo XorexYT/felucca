@@ -1,0 +1,12 @@
+#!/bin/sh
+# Starts the Felucca session. Window-button and colour settings are shared KDE keys,
+# so they are saved first and put back at logout.
+export PLASMA_DEFAULT_SHELL=org.felucca.desktop
+export XDG_CURRENT_DESKTOP=KDE
+/usr/lib/felucca/settings apply
+/usr/lib/felucca/firefox-titlebar apply
+(/usr/lib/felucca/firstrun; felucca-welcome --once) &
+startplasma-x11
+/usr/lib/felucca/settings restore
+/usr/lib/felucca/firefox-titlebar restore
+systemctl --user unset-environment PLASMA_DEFAULT_SHELL 2>/dev/null

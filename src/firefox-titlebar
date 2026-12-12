@@ -1,0 +1,12 @@
+#!/bin/sh
+# usage: firefox-titlebar apply|restore
+# Makes Firefox use the window's own title bar (with Felucca's traffic lights) instead of drawing its own.
+LINE='user_pref("browser.tabs.inTitlebar", 0); // felucca'
+for d in "$HOME"/.mozilla/firefox/*.default* "$HOME"/snap/firefox/common/.mozilla/firefox/*.default*; do
+  [ -d "$d" ] || continue
+  case "$1" in
+  apply) grep -qs 'browser.tabs.inTitlebar' "$d/user.js" || echo "$LINE" >> "$d/user.js" ;;
+  restore) [ -f "$d/user.js" ] && sed -i '/\/\/ felucca$/d' "$d/user.js" ;;
+  esac
+done
+exit 0

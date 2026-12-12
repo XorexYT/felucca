@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=XSession
+Name=Felucca
+Comment=Felucca glass desktop
+Exec=/usr/bin/startfelucca
+TryExec=/usr/bin/startfelucca
+DesktopNames=KDE

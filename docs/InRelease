@@ -1,0 +1,36 @@
+-----BEGIN PGP SIGNED MESSAGE-----
+Hash: SHA512
+
+Architectures: all amd64 arm64
+Date: Sat, 12 Dec 2026 14:31:02 +0000
+Label: Felucca
+Origin: Felucca
+MD5Sum:
+ aed849185c5f6e4a56664089c4751af4             1176 Packages
+ b98ef4008586fd9b0d9be5e4526bd3bd              739 Packages.gz
+SHA1:
+ 279042ab54b89d94cb2cf31463ad09b90f479840             1176 Packages
+ a7e017cf2f9c0d3af70b3cba7fcb28337fa5447b              739 Packages.gz
+SHA256:
+ 6733b52290cbef26f5e3bca66a0b1ccf76b7f3d8a5e644580d7212c144dce92a             1176 Packages
+ f39d7bb1a965c943c9924157e4ecd973f8328b61d2f288d83fb947bb5e38219b              739 Packages.gz
+SHA512:
+ 01bd8122c1a828eb4476cc99994986842c2f1ce55e827b8d162459b3d0f19ea6752daff1ca82de0524ac6c2b371d55a61dab0b251403a2a73df2acf04bb0990e             1176 Packages
+ e805b3162f4a8f262cdc4a2bec42555a00a7207de78446dd3a89632c2236b6505a763cfbda7818be39f489858f9b69a6a86af85587719f542c900182c15dd8b0              739 Packages.gz
+-----BEGIN PGP SIGNATURE-----
+
+iQJfBAEBCgBJFiEEDdWKC+3VjgHqguervINHiAU2BBoFAmsdWqYrHDI3ODY1MzU0
+OCt4b3JleHl0QHVzZXJzLm5vcmVwbHkuZ2l0aHViLmNvbQAKCRC8g0eIBTYEGqfo
+D/0XOaAA45lnv+p275p7HIsy6W39I9oihrLP2VE+iAux2biVzu5jcpkFfb3MMT+M
+x1EwJe0oXJqyxrmbjf6Y+faDgLfqBO7twWvZEpkxP8gVtrMtqM9y60z+Rfj9f+7n
+EpyRCBlz+b3A9jCq4EY3NBMY/0YnG1FkJjBV4FyMAPfDP92Kgbk3ZO7F2RANzYCX
+vW+hNwlCFaQV8Hm/etZJJTLSF9s8G4ADUqv8XAmeAJ+2/uuffiHZrjLpwvmwnhyR
+/b0wYO45jiLsOf/WAnnjyvTDIWuUj1lUWFCPhberABAmnihfsW13/69dSIXPO3RB
+WmpbZSmnbAbnf6EQZZogSxp/vz+CGQ2pFvWpBRFbeDKC96n35bIToc1LvcJ1x778
+7CsCygux62Cwesrta8dmQh0KU89v5h14hGw8vsXziiC6wmVA4fKGoa81buP+sh1z
+kpmaGylQE/TWZRod9XFUplB1vgptMtuqgBXGRbiqc8W+1Ko6UajtG/56ggEOGVIw
+pie5XNEHB+2tjzod3pw7x6Sqzf+Mj8UWFfSEFasrOCHJiGvdhs4bnfVxRZXNtAkD
+dbUpgxAQPs/WFANh4Gk/jcoO50elxXXo/QgjPissQ94txkiEA3R4cRG9UkGKQOFH
++xDzq46N6VHLzDrO+MhNXPXOQ61mh2ncq/aslYQ1iLN7EQ==
+=cUKC
+-----END PGP SIGNATURE-----

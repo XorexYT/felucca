@@ -1,0 +1,76 @@
+#!/usr/bin/python3
+"""Welcome to Felucca: a short introduction and first-run choices.
+felucca-welcome          open it now
+felucca-welcome --once   only if it has not been finished before (used at login)
+"""
+import os, shutil, subprocess, sys, time
+
+CONF = os.path.join(os.environ.get("XDG_CONFIG_HOME") or os.path.expanduser("~/.config"), "felucca")
+MARK = os.path.join(CONF, "welcomed")
+WALLS = "/usr/share/wallpapers"
+
+
+def plasma(script):
+    r = subprocess.run(["qdbus", "org.kde.plasmashell", "/PlasmaShell",
+                        "org.kde.PlasmaShell.evaluateScript", script], capture_output=True, text=True)
+    return r.returncode == 0
+
+
+if "--once" in sys.argv:
+    if os.path.exists(MARK):
+        sys.exit(0)
+    for _ in range(60):
+        if plasma("1"):
+            break
+        time.sleep(1)
+    time.sleep(8)  # let the first-run panel restart finish
+
+from PyQt5.QtCore import QObject, QUrl, pyqtSlot
+from PyQt5.QtGui import QGuiApplication, QIcon
+from PyQt5.QtQml import QQmlApplicationEngine
+
+
+class Backend(QObject):
+    @pyqtSlot(result="QVariantList")
+    def wallpapers(self):
+        out = []
+        for n in sorted(os.listdir(WALLS)):
+            f = os.path.join(WALLS, n, "contents/images/3200x1800.svg")
+            if n.startswith("Felucca-") and os.path.exists(f):
+                out.append({"id": n, "name": n[8:], "url": QUrl.fromLocalFile(f).toString()})
+        return out
+
+    @pyqtSlot(str, result=bool)
+    def setWallpaper(self, name):
+        src = os.path.join(WALLS, name, "contents/images/3200x1800.svg")
+        if not name.startswith("Felucca-") or "/" in name or not os.path.exists(src):
+            return False
+        os.makedirs(CONF, exist_ok=True)
+        shutil.copyfile(src, os.path.join(CONF, "wallpaper.svg"))  # lock screen and splash read this
+        return plasma('desktops().forEach(function(d){d.wallpaperPlugin="org.kde.image";'
+                      'd.currentConfigGroup=["Wallpaper","org.kde.image","General"];'
+                      'd.writeConfig("Image","file://%s/%s/")})' % (WALLS, name))
+
+    @pyqtSlot(bool, result=bool)
+    def setDockCovered(self, covered):
+        return plasma('panels().forEach(function(p){if(p.location==="bottom")p.hiding="%s"})'
+                      % ("windowscover" if covered else "none"))
+
+    @pyqtSlot()
+    def finish(self):
+        os.makedirs(CONF, exist_ok=True)
+        open(MARK, "w").close()
+        QGuiApplication.quit()
+
+
+app = QGuiApplication(sys.argv)
+app.setApplicationName("felucca-welcome")
+app.setDesktopFileName("org.felucca.welcome")
+app.setWindowIcon(QIcon("/usr/share/felucca/launcher.svg"))
+engine = QQmlApplicationEngine()
+backend = Backend(app)  # owned by app, so it outlives the QML on exit
+engine.rootContext().setContextProperty("backend", backend)
+engine.load(QUrl.fromLocalFile("/usr/share/felucca/welcome/Main.qml"))
+if not engine.rootObjects():
+    sys.exit(1)
+sys.exit(app.exec_())

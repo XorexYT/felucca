@@ -1,0 +1,8 @@
+[SddmGreeterTheme]
+Name=Felucca
+Description=Felucca glass login screen
+Type=sddm-theme
+Version=0.3.0
+MainScript=Main.qml
+Theme-Id=felucca
+Theme-API=2.0

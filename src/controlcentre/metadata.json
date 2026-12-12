@@ -1,0 +1,6 @@
+{
+  "KPackageStructure": "Plasma/Applet",
+  "KPlugin": {"Id": "org.felucca.controlcentre", "Name": "Felucca Control Centre", "Icon": "configure", "License": "GPL-2.0+", "Version": "0.2.0"},
+  "X-Plasma-API": "declarativeappletscript",
+  "X-Plasma-MainScript": "ui/main.qml"
+}

@@ -1,0 +1,21 @@
+#!/bin/sh
+# Makes the bottom panel float and both panels translucent, once per user.
+MARK="${XDG_CONFIG_HOME:-$HOME/.config}/felucca-firstrun-done"
+[ -e "$MARK" ] && exit 0
+n=0
+while [ $n -lt 60 ]; do
+  OUT=$(dbus-send --session --print-reply --dest=org.kde.plasmashell /PlasmaShell org.kde.PlasmaShell.evaluateScript \
+    string:'panels().forEach(function(p){print("P:"+p.id+":"+p.location+" ")})' 2>/dev/null)
+  echo "$OUT" | grep -q 'P:' && break
+  n=$((n+1)); sleep 1
+done
+echo "$OUT" | grep -q 'P:' || exit 1
+sleep 3
+kquitapp5 plasmashell; sleep 2
+for e in $(echo "$OUT" | grep -o 'P:[0-9]*:[a-z]*'); do
+  id=$(echo "$e" | cut -d: -f2)
+  kwriteconfig5 --file plasmashellrc --group PlasmaViews --group "Panel $id" --key panelOpacity 2
+  case "$e" in *:bottom) kwriteconfig5 --file plasmashellrc --group PlasmaViews --group "Panel $id" --key floating 1 ;; esac
+done
+kstart5 plasmashell >/dev/null 2>&1
+touch "$MARK"

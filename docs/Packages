@@ -1,0 +1,21 @@
+Package: felucca
+Architecture: all
+Version: 0.9.2
+Priority: optional
+Section: x11
+Maintainer: XorexYT <278653548+XorexYT@users.noreply.github.com>
+Provides: felucca-desktop
+Depends: plasma-desktop (>= 4:5.27), plasma-desktop (<< 4:6), plasma-workspace, kwin-x11, kde-config-gtk-style, libkf5config-bin, dbus-bin, qdbus-qt5, network-manager, pulseaudio-utils, rfkill, plasma-pa, plasma-nm, qml-module-qtgraphicaleffects, libqt5svg5, python3, python3-pyqt5, python3-pyqt5.qtquick, qml-module-qtquick2, qml-module-qtquick-window2, qml-module-qtquick-layouts, qml-module-qt-labs-platform
+Recommends: power-profiles-daemon
+Conflicts: felucca-desktop
+Replaces: felucca-desktop
+Filename: ./felucca_0.9.2_all.deb
+Size: 70430
+MD5sum: cc822a16a562c1b28daf4f52e60222a9
+SHA1: c63d3aefc47deef39ef3d930dc16f5466460d785
+SHA256: e42c276eb1635baf9d5aac785e416cac9c038acd41742dd98b7b20b097f3b943
+SHA512: a6c055b2222b1e3395870b1e62fa5460fb7903beca40bc5ded617f468329405af0c75f7e89e0236969e0c9a6c7deaa02dc9bc2a623d2924e1347b7d22e245e17
+Description: Felucca glass desktop environment
+ A separate login session with its own layout, window buttons and wallpapers,
+ running on the KDE Plasma engine.
+

@@ -1,0 +1,14 @@
+#!/bin/sh
+# usage: sudo felucca-login-screen on|off|preview
+CONF=/etc/sddm.conf.d/zz-felucca.conf
+command -v sddm >/dev/null || { echo "SDDM is not installed, so nothing was changed."; exit 1; }
+case "$1" in
+preview) sddm-greeter --test-mode --theme /usr/share/sddm/themes/felucca ;;
+on)
+  mkdir -p /etc/sddm.conf.d
+  printf '[General]\nInputMethod=\n[Theme]\nCurrent=felucca\n' > "$CONF"
+  echo "Felucca login screen is on. Undo with: sudo felucca-login-screen off"
+  grep -q sddm /etc/X11/default-display-manager 2>/dev/null || echo "NOTE: SDDM is not your login manager yet: $(cat /etc/X11/default-display-manager 2>/dev/null)" ;;
+off) rm -f "$CONF"; echo "Felucca login screen is off." ;;
+*) echo "usage: felucca-login-screen on|off|preview"; exit 2 ;;
+esac

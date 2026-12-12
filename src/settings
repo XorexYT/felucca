@@ -1,0 +1,44 @@
+#!/bin/sh
+# usage: settings apply|restore
+STATE="${XDG_STATE_HOME:-$HOME/.local/state}/felucca"
+SAVED="$STATE/previous"
+put() { # file group key value (empty value removes the key)
+  if [ -n "$4" ]; then kwriteconfig5 --file "$1" --group "$2" --key "$3" -- "$4"
+  else kwriteconfig5 --file "$1" --group "$2" --key "$3" --delete; fi
+}
+KEYS="kwinrc:org.kde.kdecoration2:library
+kwinrc:org.kde.kdecoration2:theme
+kwinrc:org.kde.kdecoration2:ButtonsOnLeft
+kwinrc:org.kde.kdecoration2:ButtonsOnRight
+plasmarc:Theme:name
+kdeglobals:General:ColorScheme
+kdeglobals:KDE:LookAndFeelPackage
+ksplashrc:KSplash:Theme
+ksplashrc:KSplash:Engine"
+case "$1" in
+apply)
+  mkdir -p "$STATE"
+  touch "$SAVED"
+  # add any key not saved yet, so upgrades are restored too
+  echo "$KEYS" | while IFS=: read -r f g k; do
+    grep -q "^$f:$g:$k:" "$SAVED" || echo "$f:$g:$k:$(kreadconfig5 --file "$f" --group "$g" --key "$k")" >> "$SAVED"
+  done
+  put kwinrc org.kde.kdecoration2 library org.kde.kwin.aurorae
+  put kwinrc org.kde.kdecoration2 theme __aurorae__svg__Felucca
+  put kwinrc org.kde.kdecoration2 ButtonsOnLeft XIA
+  kwriteconfig5 --file kwinrc --group org.kde.kdecoration2 --key ButtonsOnRight ""
+  put plasmarc Theme name felucca
+  put kdeglobals KDE LookAndFeelPackage org.felucca.desktop
+  put ksplashrc KSplash Theme org.felucca.desktop
+  put ksplashrc KSplash Engine KSplashQML
+  plasma-apply-colorscheme Felucca >/dev/null 2>&1
+  ;;
+restore)
+  [ -e "$SAVED" ] || exit 0
+  while IFS=: read -r f g k v; do
+    if [ "$k" = ColorScheme ]; then plasma-apply-colorscheme "${v:-BreezeLight}" >/dev/null 2>&1
+    else put "$f" "$g" "$k" "$v"; fi
+  done < "$SAVED"
+  rm -f "$SAVED"
+  ;;
+esac

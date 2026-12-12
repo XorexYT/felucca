@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Welcome to Felucca
+Comment=Introduction and first choices
+Exec=felucca-welcome
+Icon=/usr/share/felucca/launcher.svg
+Categories=Settings;
+OnlyShowIn=KDE;
