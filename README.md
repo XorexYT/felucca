@@ -7,7 +7,7 @@ login screen theme, wallpapers and a welcome app.
 ## Install
 
 ```sh
-sudo curl -fsSL https://xorexyt.github.io/felucca/felucca-archive-keyring.gpg -o /usr/share/keyrings/felucca-archive-keyring.gpg
+sudo wget -qO /usr/share/keyrings/felucca-archive-keyring.gpg https://xorexyt.github.io/felucca/felucca-archive-keyring.gpg
 echo "deb [arch=amd64,arm64 signed-by=/usr/share/keyrings/felucca-archive-keyring.gpg] https://xorexyt.github.io/felucca ./" | sudo tee /etc/apt/sources.list.d/felucca.list
 sudo apt update
 sudo apt install felucca
