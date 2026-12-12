@@ -24,6 +24,15 @@ The Felucca login screen is optional and needs SDDM: `sudo felucca-login-screen 
 * Plasma 6 is not supported.
 * Felucca removes the system tray, so app indicator icons do not appear.
 
+## Install one file, without adding the repository
+
+Ubuntu 24.04. You will not get updates this way.
+
+```sh
+wget https://github.com/XorexYT/felucca/releases/download/v0.9.2/felucca_0.9.2_all.deb
+sudo apt install ./felucca_0.9.2_all.deb
+```
+
 ## Build
 
 On Ubuntu 24.04 with Plasma 5.27: `sh src/build-deb.sh`, then
